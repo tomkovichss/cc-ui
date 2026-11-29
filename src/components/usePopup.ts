@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useCallback, type RefObject } from 'react';
 
 /** Keep in sync with the bottom-sheet breakpoint in the popup's CSS module. */
-export const SHEET_QUERY = '(max-width: 480px)';
+export const SHEET_QUERY = '(max-width: 640px)';
 const GAP = 4;
 const VIEWPORT_MARGIN = 8;
 

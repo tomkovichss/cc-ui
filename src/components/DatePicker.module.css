@@ -15,7 +15,7 @@
 }
 
 /* Phones: a bottom sheet spanning the screen with 8px margins. */
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .popup {
     top: auto;
     left: 0.5rem;

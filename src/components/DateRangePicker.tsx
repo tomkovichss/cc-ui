@@ -73,10 +73,10 @@ interface DateRangePickerProps {
   id?: string;
 }
 
-/** Two months side by side fit from this width up. */
-const TWO_MONTHS_QUERY = '(min-width: 640px)';
+/** Two months side by side show above the phone breakpoint. */
+const TWO_MONTHS_QUERY = '(min-width: 641px)';
 /** Bottom-sheet layout; matches the phone breakpoint in DateRangePicker.module.css. */
-const PHONE_QUERY = '(max-width: 480px)';
+const PHONE_QUERY = '(max-width: 640px)';
 
 function useMediaQuery(query: string): boolean {
   return useSyncExternalStore(

@@ -232,7 +232,7 @@ button.preset[aria-pressed='true'] {
 }
 
 /* Phones: a bottom sheet spanning the screen with 8px margins; presets become a chip row. */
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .popup {
     top: auto;
     left: 0.5rem;

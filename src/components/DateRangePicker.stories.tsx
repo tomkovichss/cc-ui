@@ -13,7 +13,7 @@ const meta: Meta<typeof DateRangePicker> = {
           'One field for a period (`Oct 24 – Oct 31`) that opens a popup with presets and a two-month calendar.',
           'Pick a start, hover to preview, pick an end; an earlier second click becomes the new start.',
           '`onChange` fires only with a complete range: on **Apply**, or at once when a preset is clicked.',
-          'Esc or a click outside cancels. Under 480px the popup is a bottom sheet and presets become chips.',
+          'Esc or a click outside cancels. At 640px and narrower the popup is a bottom sheet and presets become chips.',
           '',
           '| Prop | Type | Notes |',
           '| --- | --- | --- |',
