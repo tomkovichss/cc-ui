@@ -316,7 +316,7 @@ interface IconProps {
   tone?: IconTone;
 }
 
-function Icon({ children, tone = 'neutral' }: IconProps) {
+function ModalIcon({ children, tone = 'neutral' }: IconProps) {
   return (
     <div className={`${styles.icon} ${styles[`tone-${tone}`]}`} aria-hidden="true">
       {children}
@@ -368,8 +368,8 @@ function Footer({ children }: { children: ReactNode }) {
 
 Modal.Cover = Cover;
 Modal.Message = Message;
-Icon.isModalIcon = true;
-Modal.Icon = Icon;
+ModalIcon.isModalIcon = true;
+Modal.Icon = ModalIcon;
 Modal.Title = Title;
 Modal.Description = Description;
 Modal.Hint = Hint;
