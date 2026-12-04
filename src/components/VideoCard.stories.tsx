@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Bookmark } from 'lucide-react';
 import { useState } from 'react';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { VideoCard } from './VideoCard';
 
 const svgUri = (bg: string, fg: string) =>
@@ -124,6 +124,15 @@ export const WithToneIndicator: Story = {
 
 export const MetricsWithComment: Story = {
   args: { ...WithMetrics.args, comment: 'Cow slipped near the gate', viewed: true },
+};
+
+export const PreviewLoaded: Story = {
+  args: { ...base },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await waitFor(() => expect(canvas.queryByTestId('video-card-preview-placeholder')).toBeNull());
+    await expect(canvas.getByAltText('Video preview')).toBeVisible();
+  },
 };
 
 export const PreviewInaccessible: Story = {

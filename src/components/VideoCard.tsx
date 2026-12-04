@@ -1,5 +1,5 @@
 import { Archive, FileClock, ImageOff, Lock, Play } from 'lucide-react';
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { PhotoPreview } from './PhotoPreview';
 import { Skeleton } from './Skeleton';
@@ -50,7 +50,7 @@ interface VideoCardWorker {
  * between "inaccessible", "archived", "unavailable" and "notReady" are decided by the app and passed in.
  */
 interface VideoCardProps {
-  /** Thumbnail URL. */
+  /** Thumbnail URL. A skeleton of the same size covers the thumbnail until the image has loaded. */
   preview?: string;
   /** Tile shown when `preview` is missing or fails to load: a lock + caption (access closed), an archive + caption, a crossed-out frame + caption (file missing, no lock), a file-clock + caption (video not processed yet), or a bare play icon. */
   previewFallback?: 'inaccessible' | 'archived' | 'unavailable' | 'notReady' | 'play';
@@ -121,7 +121,17 @@ function VideoCardRoot({
   const [failedPreview, setFailedPreview] = useState<string>();
   const [failedPhoto, setFailedPhoto] = useState<string>();
 
+  const [loadedPreview, setLoadedPreview] = useState<string>();
+  const previewRef = useRef<HTMLImageElement>(null);
+
   const showPreview = !!preview && failedPreview !== preview;
+  const previewLoading = showPreview && loadedPreview !== preview;
+
+  // A cached image can be ready before `onLoad` is heard; check before paint so it never flashes the placeholder.
+  useLayoutEffect(() => {
+    const img = previewRef.current;
+    if (img?.complete && img.naturalWidth > 0) setLoadedPreview(preview);
+  }, [preview]);
   const photo = worker?.photo;
   const showPhoto = !!photo && failedPhoto !== photo;
 
@@ -162,17 +172,31 @@ function VideoCardRoot({
       <div className={styles.side}>
         <div className={styles.thumb}>
           {showPreview ? (
-            <img
-              className={styles.thumbImg}
-              src={preview}
-              alt={previewAlt ?? (comment ? `Video preview: ${comment}` : 'Video preview')}
-              loading="lazy"
-              decoding="async"
-              onError={() => {
-                setFailedPreview(preview);
-                onPreviewError?.();
-              }}
-            />
+            <>
+              {/* A new element per URL, so a previous picture never stands in for the next one. */}
+              <img
+                key={preview}
+                ref={previewRef}
+                className={`${styles.thumbImg} ${previewLoading ? styles.thumbImgLoading : ''}`}
+                src={preview}
+                alt={previewAlt ?? (comment ? `Video preview: ${comment}` : 'Video preview')}
+                loading="lazy"
+                decoding="async"
+                onLoad={() => setLoadedPreview(preview)}
+                onError={() => {
+                  setFailedPreview(preview);
+                  onPreviewError?.();
+                }}
+              />
+              {previewLoading && (
+                <Skeleton
+                  className={styles.thumbPlaceholder}
+                  width="100%"
+                  height="100%"
+                  data-testid="video-card-preview-placeholder"
+                />
+              )}
+            </>
           ) : (
             <div className={`${styles.tile} ${previewFallback === 'play' ? styles.tilePlay : ''}`}>
               {previewFallback === 'play' ? (
