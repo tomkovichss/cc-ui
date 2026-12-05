@@ -30,6 +30,7 @@
   /* Pressed states. Rule: hover is lighter, pressed is darker than hover. In light theme a
      stronger brand tint reads darker; in dark theme it would read lighter, so these flip. */
   --press-opacity: 1; /* content (text, icons) dims on press in dark theme */
+  --press-content: 60%; /* text and icon strength on pressed buttons */
   --press-neutral: var(--surface-muted);
   --press-brand: var(--brand-main-15);
   --press-brand-mid: var(--brand-main-20);
@@ -57,6 +58,8 @@
   --danger-text-dark: #b91c1c;
   --danger-rgb: 200, 40, 28;
   --danger-border: rgba(var(--danger-rgb), 0.1);
+  --danger-20: rgba(var(--danger-rgb), 0.2);
+  --danger-30: rgba(var(--danger-rgb), 0.3);
   --success-surface: #f3fef0;
   --success-bg: #e7fde2;
   --success-text: #1f9108;
@@ -72,11 +75,12 @@
   --disabled-bg: #c4c4c4;
   --disabled-text: #8a8a8a;
 
-  /* Control sizing */
-  --control-height-xs: 1.75rem;
-  --control-height-sm: 2.25rem;
-  --control-height-base: 2.75rem;
-  --control-height-lg: 3.5rem;
+  /* Control sizing: desktop values; phones step up one size (media query below). */
+  --control-height-xs: 1.25rem;
+  --control-height-sm: 1.75rem;
+  --control-height-base: 2.25rem;
+  --control-height-lg: 2.75rem;
+  --control-font-size-xs: var(--font-size-sm); /* 15px does not fit a 20px control */
   --radius-xs: 0.5rem;
   --radius-sm: 0.625rem;
   --radius-base: 0.75rem;
@@ -90,6 +94,27 @@
   --shadow-popover-color: rgba(var(--shadow-rgb), 0.1);
   --overlay: rgba(var(--shadow-rgb), 0.1); /* modal backdrop */
 
+  /* Button volume: a bottom edge and a top shine, flipped while pressed. The primary edge is
+     painted with mix-blend-mode: overlay, so it stays a separate token from the shine. */
+  --shadow-btn-edge: rgba(0, 0, 0, 0.5);
+  --shadow-btn-shine: rgba(255, 255, 255, 0.25);
+  --shadow-btn-primary-edge: inset 0 -1px 1px var(--shadow-btn-edge);
+  --shadow-btn-primary-edge-press: inset 0 1px 1px var(--shadow-btn-edge);
+  --shadow-btn-primary-shine: inset 0 1px 0 var(--shadow-btn-shine);
+  --shadow-btn-primary-shine-press: inset 0 -1px 0 var(--shadow-btn-shine);
+  --shadow-btn-secondary: inset 0 -1px 1px var(--border-input);
+  --shadow-btn-secondary-hover: inset 0 -1px 1px var(--brand-main-30);
+  --shadow-btn-secondary-press: inset 0 1px 1px var(--brand-main-30);
+  --shadow-btn-danger: inset 0 -1px 1px var(--danger-20);
+  --shadow-btn-danger-hover: inset 0 -1px 1px var(--danger-30);
+  --shadow-btn-danger-press: inset 0 1px 1px var(--danger-30);
+  --on-dark-ring: rgba(255, 255, 255, 0.15); /* onDark button outline */
+  /* onDark shares the primary edge; its shine is weaker, matched to the 12% white fill */
+  --shadow-btn-on-dark-shine-color: rgba(255, 255, 255, 0.12);
+  --shadow-btn-on-dark-shine: inset 0 1px 0 var(--shadow-btn-on-dark-shine-color);
+  --shadow-btn-on-dark-shine-press-color: rgba(255, 255, 255, 0.05); /* fainter than at rest */
+  --shadow-btn-on-dark-shine-press: inset 0 -1px 0 var(--shadow-btn-on-dark-shine-press-color);
+
   /* Scrollbars */
   --scrollbar-size: 0.5rem;
   --scrollbar-inset: 0.75rem; /* track end margin; ≈ --radius-base so rounded corners don't clip the thumb */
@@ -101,6 +126,17 @@
   --z-popover: 1000;
   --z-modal: 1100;
   --z-tooltip: 1200;
+}
+
+/* Phones: larger touch targets. Same breakpoint as SHEET_QUERY in usePopup.ts. */
+@media (max-width: 640px) {
+  :root {
+    --control-height-xs: 1.75rem;
+    --control-height-sm: 2.25rem;
+    --control-height-base: 2.75rem;
+    --control-height-lg: 3.5rem;
+    --control-font-size-xs: var(--font-size-base);
+  }
 }
 
 /* Dark theme: opt in with <html data-theme="dark"> (or any ancestor). */
@@ -159,4 +195,14 @@
   --shadow-card-lift: 0 0.125rem 0.5rem rgba(var(--shadow-rgb), 0.3);
   --shadow-popover-color: rgba(var(--shadow-rgb), 0.5);
   --overlay: rgba(var(--shadow-rgb), 0.55);
+
+  /* redeclared so they resolve with this theme's colours when set below :root */
+  --shadow-btn-secondary: inset 0 -1px 1px var(--border-input);
+  --shadow-btn-secondary-hover: inset 0 -1px 1px var(--brand-main-30);
+  --shadow-btn-secondary-press: inset 0 1px 1px var(--brand-main-30);
+  --danger-20: rgba(var(--danger-rgb), 0.2);
+  --danger-30: rgba(var(--danger-rgb), 0.3);
+  --shadow-btn-danger: inset 0 -1px 1px var(--danger-20);
+  --shadow-btn-danger-hover: inset 0 -1px 1px var(--danger-30);
+  --shadow-btn-danger-press: inset 0 1px 1px var(--danger-30);
 }

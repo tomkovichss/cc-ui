@@ -9,7 +9,7 @@ interface MenuItemProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'c
   trailing?: ReactNode;
   selected?: boolean;
   destructive?: boolean;
-  /** `base` (44px) matches a 44px trigger; `sm` (36px) matches a 36px one. */
+  /** Match the trigger size: `base` is 36px (44px on phones), `sm` is 28px (36px on phones). */
   size?: 'sm' | 'base';
   children: ReactNode;
 }

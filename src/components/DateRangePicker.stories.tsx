@@ -23,7 +23,7 @@ const meta: Meta<typeof DateRangePicker> = {
           '| `presets` | `{ id, label, range: () => {start, end} }[]` | listed beside the calendar |',
           '| `activePresetId` | `string \\| null` | highlights a preset and shows its label in the field; `null` = custom |',
           '| `loading` | `boolean` | skeleton text, field disabled |',
-          '| `size` | `\'sm\' \\| \'base\'` | 36px / 44px |',
+          '| `size` | `\'sm\' \\| \'base\'` | 28px / 36px (36px / 44px on phones) |',
           '| `locale`, `weekStartsOn`, `formatValue`, `placement` | | same as `DatePicker` |',
         ].join('\n'),
       },

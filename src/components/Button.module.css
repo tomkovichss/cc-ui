@@ -48,8 +48,9 @@
 .xs {
   height: var(--control-height-xs);
   border-radius: var(--radius-xs);
-  padding: 0 1rem;
-  font-size: var(--control-font-size);
+  padding: 0 0.5rem;
+  gap: 0.3rem;
+  font-size: var(--control-font-size-xs);
 }
 .sm {
   height: var(--control-height-sm);
@@ -117,14 +118,18 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 var(--btn-ring-width, 1px) var(--btn-ring, transparent);
+  /* ring first: it paints over the volume shadow */
+  box-shadow:
+    inset 0 0 0 var(--btn-ring-width, 1px) var(--btn-ring, transparent),
+    var(--btn-shade, inset 0 0 0 0 transparent);
   pointer-events: none;
 }
 
 /* button.x (0,1,1), not .x: Tailwind preflight's `[type='button'] { background-color: transparent }`
    is (0,1,0) and beats a lone class when the app's stylesheet loads after ours. */
 button.primary {
-  --btn-ring: rgba(0, 0, 0, 0.1);
+  --btn-ring: var(--border-input);
+  --btn-shade: var(--shadow-btn-primary-shine);
   --btn-glow: var(--brand-main-30);
   background: var(--brand-dark);
   color: #fff;
@@ -135,7 +140,28 @@ button.primary {
   }
 }
 .primary:active:not(:disabled) {
+  --btn-shade: var(--shadow-btn-primary-shine-press);
   background: var(--brand-dark);
+  color: color-mix(in srgb, #fff var(--press-content), transparent);
+}
+/* bottom edge on its own layer: box-shadow has no blend mode */
+.primary::before,
+.onDark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow-btn-primary-edge);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.primary:active:not(:disabled)::before,
+.onDark:active:not(:disabled)::before {
+  box-shadow: var(--shadow-btn-primary-edge-press);
+}
+.primary:disabled::before,
+.onDark:disabled::before {
+  content: none;
 }
 
 .tertiary {
@@ -151,11 +177,13 @@ button.primary {
 }
 .tertiary:active:not(:disabled) {
   background: var(--press-brand);
+  color: color-mix(in srgb, var(--brand-main) var(--press-content), transparent);
 }
 
 .secondary {
   --btn-ring: var(--border-input);
   --btn-ring-width: 1px;
+  --btn-shade: var(--shadow-btn-secondary);
   --btn-glow: var(--brand-main-30);
   background: transparent;
   color: var(--text-primary);
@@ -165,6 +193,8 @@ button.primary {
 }
 @media (hover: hover) {
   .secondary:hover:not(:disabled) {
+    --btn-ring: var(--brand-main-30);
+    --btn-shade: var(--shadow-btn-secondary-hover);
     background: var(--brand-main-5);
     color: var(--brand-main);
   }
@@ -175,11 +205,18 @@ button.primary {
   }
 }
 .secondary:active:not(:disabled) {
+  --btn-ring: var(--brand-main-10);
+  --btn-shade: var(--shadow-btn-secondary-press);
   background: var(--press-brand);
+  color: color-mix(in srgb, var(--brand-main) var(--press-content), transparent);
+}
+.secondary:active:not(:disabled) .icon {
+  color: inherit;
 }
 
 button.onDark {
-  --btn-ring: rgba(255, 255, 255, 0.05);
+  --btn-ring: var(--on-dark-ring);
+  --btn-shade: var(--shadow-btn-on-dark-shine);
   --btn-glow: rgba(255, 255, 255, 0.3);
   background: rgba(255, 255, 255, 0.12);
   color: #fff;
@@ -189,35 +226,39 @@ button.onDark {
     background: rgba(255, 255, 255, 0.16);
   }
 }
-@media (hover: hover) {
-  .onDark:hover:not(:disabled)::after {
-    box-shadow: none;
-  }
-}
 .onDark:active:not(:disabled) {
+  --btn-shade: var(--shadow-btn-on-dark-shine-press);
   background: rgba(255, 255, 255, 0.14);
+  color: color-mix(in srgb, #fff var(--press-content), transparent);
 }
 
 .dangerous {
-  --btn-ring: rgba(var(--danger-rgb), 0.2);
+  --btn-ring: var(--danger-20);
   --btn-ring-width: 1px;
-  --btn-glow: rgba(var(--danger-rgb), 0.3);
+  --btn-shade: var(--shadow-btn-danger);
+  --btn-glow: var(--danger-30);
   background: transparent;
   color: var(--danger-text-dark);
 }
 @media (hover: hover) {
   .dangerous:hover:not(:disabled) {
+    --btn-ring: var(--danger-30);
+    --btn-shade: var(--shadow-btn-danger-hover);
     background: rgba(var(--danger-rgb), 0.05);
   }
 }
 .dangerous:active:not(:disabled) {
+  --btn-ring: var(--danger-border);
+  --btn-shade: var(--shadow-btn-danger-press);
   background: var(--press-danger);
+  color: color-mix(in srgb, var(--danger-text-dark) var(--press-content), transparent);
 }
 
 .primary:disabled {
   --btn-ring: transparent;
+  --btn-shade: inset 0 0 0 0 transparent;
   background: var(--disabled-bg);
-  color: var(--disabled-text);
+  color: #fff;
   cursor: not-allowed;
 }
 
@@ -227,6 +268,11 @@ button.onDark {
 .onDark:disabled,
 .dangerous:disabled {
   cursor: not-allowed;
+}
+.secondary:disabled,
+.onDark:disabled,
+.dangerous:disabled {
+  --btn-shade: inset 0 0 0 0 transparent;
 }
 .secondary:disabled,
 .secondary:disabled .icon {

@@ -57,6 +57,18 @@ consuming app owns that. Leave it at the browser default (or `100%`) so user fon
 working. To scale the whole UI (e.g. larger on wide screens), change `html { font-size }` in
 percent, not px. Hairlines (`1px` and below) and `@media`/`@container` breakpoints stay in `px`.
 
+Control heights step up one size on phones (viewport `<= 640px`) through the tokens alone, so
+consumers need no extra code:
+
+| Token | Desktop | Phone |
+| --- | --- | --- |
+| `--control-height-xs` | 20px (13px text) | 28px (15px text) |
+| `--control-height-sm` | 28px | 36px |
+| `--control-height-base` | 36px | 44px |
+| `--control-height-lg` | 44px | 56px |
+
+Size your own controls with these tokens rather than fixed heights so they stay aligned.
+
 ## Dark theme
 
 Set `data-theme="dark"` on `<html>` (or any ancestor) to switch every token to its dark value; remove
