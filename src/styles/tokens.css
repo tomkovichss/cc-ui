@@ -102,12 +102,6 @@
   --shadow-btn-primary-edge-press: inset 0 1px 1px var(--shadow-btn-edge);
   --shadow-btn-primary-shine: inset 0 1px 0 var(--shadow-btn-shine);
   --shadow-btn-primary-shine-press: inset 0 -1px 0 var(--shadow-btn-shine);
-  --shadow-btn-secondary: inset 0 -1px 1px var(--border-input);
-  --shadow-btn-secondary-hover: inset 0 -1px 1px var(--brand-main-30);
-  --shadow-btn-secondary-press: inset 0 1px 1px var(--brand-main-30);
-  --shadow-btn-danger: inset 0 -1px 1px var(--danger-20);
-  --shadow-btn-danger-hover: inset 0 -1px 1px var(--danger-30);
-  --shadow-btn-danger-press: inset 0 1px 1px var(--danger-30);
   --on-dark-ring: rgba(255, 255, 255, 0.15); /* onDark button outline */
   --on-dark-20: rgba(255, 255, 255, 0.2); /* onDark spinner, outer part */
   --on-dark-10: rgba(255, 255, 255, 0.1); /* onDark spinner, inner part */
@@ -203,12 +197,6 @@
   --overlay: rgba(var(--shadow-rgb), 0.55);
 
   /* redeclared so they resolve with this theme's colours when set below :root */
-  --shadow-btn-secondary: inset 0 -1px 1px var(--border-input);
-  --shadow-btn-secondary-hover: inset 0 -1px 1px var(--brand-main-30);
-  --shadow-btn-secondary-press: inset 0 1px 1px var(--brand-main-30);
   --danger-20: rgba(var(--danger-rgb), 0.2);
   --danger-30: rgba(var(--danger-rgb), 0.3);
-  --shadow-btn-danger: inset 0 -1px 1px var(--danger-20);
-  --shadow-btn-danger-hover: inset 0 -1px 1px var(--danger-30);
-  --shadow-btn-danger-press: inset 0 1px 1px var(--danger-30);
 }

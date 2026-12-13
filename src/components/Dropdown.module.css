@@ -350,7 +350,8 @@ button.pillTrigger {
 }
 .search {
   width: 100%;
-  height: var(--control-height-sm);
+  height: var(--control-height-base);
+  flex-shrink: 0;
   box-sizing: border-box;
   margin-bottom: 0.25rem;
   padding: 0 0.625rem;
@@ -362,6 +363,9 @@ button.pillTrigger {
   font-size: var(--control-font-size);
   color: var(--text-primary);
   outline: none;
+}
+.searchSm {
+  height: var(--control-height-sm);
 }
 .search:focus {
   box-shadow: inset 0 0 0 0.125rem var(--brand-main);

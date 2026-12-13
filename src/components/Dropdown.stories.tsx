@@ -132,13 +132,17 @@ const farms = [
   'West Meadow',
 ].map((name) => ({ value: name, label: name }));
 
-function SearchableDemo() {
+function SearchableDemo({ size }: { size?: 'sm' | 'base' }) {
   const [value, setValue] = useState<string | undefined>('Dairy No 003 D');
-  return <Dropdown aria-label="Farm" searchable options={farms} value={value} onChange={setValue} />;
+  return <Dropdown aria-label="Farm" searchable size={size} options={farms} value={value} onChange={setValue} />;
 }
 
 export const Searchable: Story = {
   render: () => <SearchableDemo />,
+};
+
+export const SearchableSmall: Story = {
+  render: () => <SearchableDemo size="sm" />,
 };
 
 function DefaultOpenDemo() {

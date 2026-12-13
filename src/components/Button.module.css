@@ -183,7 +183,6 @@ button.primary {
 .secondary {
   --btn-ring: var(--border-input);
   --btn-ring-width: 1px;
-  --btn-shade: var(--shadow-btn-secondary);
   --btn-glow: var(--brand-main-30);
   background: transparent;
   color: var(--text-primary);
@@ -193,8 +192,6 @@ button.primary {
 }
 @media (hover: hover) {
   .secondary:hover:not(:disabled) {
-    --btn-ring: var(--brand-main-30);
-    --btn-shade: var(--shadow-btn-secondary-hover);
     background: var(--brand-main-5);
     color: var(--brand-main);
   }
@@ -205,8 +202,6 @@ button.primary {
   }
 }
 .secondary:active:not(:disabled) {
-  --btn-ring: var(--brand-main-10);
-  --btn-shade: var(--shadow-btn-secondary-press);
   background: var(--press-brand);
   color: color-mix(in srgb, var(--brand-main) var(--press-content), transparent);
 }
@@ -235,21 +230,16 @@ button.onDark {
 .dangerous {
   --btn-ring: var(--danger-20);
   --btn-ring-width: 1px;
-  --btn-shade: var(--shadow-btn-danger);
   --btn-glow: var(--danger-30);
   background: transparent;
   color: var(--danger-text-dark);
 }
 @media (hover: hover) {
   .dangerous:hover:not(:disabled) {
-    --btn-ring: var(--danger-30);
-    --btn-shade: var(--shadow-btn-danger-hover);
     background: rgba(var(--danger-rgb), 0.05);
   }
 }
 .dangerous:active:not(:disabled) {
-  --btn-ring: var(--danger-border);
-  --btn-shade: var(--shadow-btn-danger-press);
   background: var(--press-danger);
   color: color-mix(in srgb, var(--danger-text-dark) var(--press-content), transparent);
 }

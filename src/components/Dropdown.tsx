@@ -426,7 +426,8 @@ export function Dropdown<T extends string>(props: DropdownProps<T>) {
               <input
                 ref={searchRef}
                 type="text"
-                className={styles.search}
+                // same size as the menu items below it
+                className={`${styles.search} ${variant === 'pill' || size === 'sm' ? styles.searchSm : ''}`}
                 value={query}
                 placeholder={searchPlaceholder}
                 aria-label={searchPlaceholder}
