@@ -153,7 +153,7 @@ function Demo({
               aria-label="Barn"
             />
           ) : (
-            <Tabs variant="box" size="sm" items={barns} value={barn} onChange={setBarn} aria-label="Barn" />
+            <Tabs variant="box" size="base" items={barns} value={barn} onChange={setBarn} aria-label="Barn" />
           )
         ) : undefined
       }

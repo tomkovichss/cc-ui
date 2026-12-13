@@ -6,8 +6,9 @@ interface SidebarProps {
   /** Top row: logo + farm selector. */
   header: ReactNode;
   /**
-   * Optional block under the header. Two barns: box `Tabs` (`size="sm"`).
-   * Three or more: a `Dropdown` (`variant="field"`, `size="sm"`), which gets the same grey track as the tabs.
+   * Optional block under the header. Two barns: box `Tabs` (`size="base"`).
+   * Three or more: a `Dropdown` (`variant="field"`, `size="sm"`), which gets the same grey track as the tabs
+   * (the track padding brings it to the same base height).
    */
   switcher?: ReactNode;
   /** Navigation: a `NavList` with `NavItem`s. */
