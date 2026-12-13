@@ -30,6 +30,15 @@ export const Subtle: Story = {
   ),
 };
 
+export const OnDark: Story = {
+  args: { variant: 'onDark' },
+  render: (args) => (
+    <div style={{ position: 'relative', background: '#000', width: 240, height: 160, borderRadius: 12 }}>
+      <Spinner {...args} />
+    </div>
+  ),
+};
+
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>

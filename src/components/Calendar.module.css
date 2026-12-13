@@ -6,7 +6,7 @@
 }
 .header {
   display: grid;
-  grid-template-columns: var(--control-height-sm) 1fr var(--control-height-sm);
+  grid-template-columns: var(--control-height-base) 1fr var(--control-height-base);
   align-items: center;
   margin-bottom: 0.5rem;
 }

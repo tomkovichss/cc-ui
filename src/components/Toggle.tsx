@@ -25,7 +25,7 @@ export function Toggle({ items, value, onChange, label, 'aria-label': ariaLabel 
         value={value}
         onChange={onChange}
         variant="box"
-        size="sm"
+        size="base"
         aria-label={ariaLabel}
         aria-labelledby={label && !ariaLabel ? labelId : undefined}
       />

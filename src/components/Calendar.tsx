@@ -218,7 +218,7 @@ export function Calendar({
         ) : (
           <Button
             variant="tertiary"
-            size="sm"
+            size="base"
             className={styles.navButton}
             leadingIcon={<ChevronLeft />}
             aria-label={previousMonthLabel}
@@ -234,7 +234,7 @@ export function Calendar({
         ) : (
           <Button
             variant="tertiary"
-            size="sm"
+            size="base"
             className={styles.navButton}
             leadingIcon={<ChevronRight />}
             aria-label={nextMonthLabel}

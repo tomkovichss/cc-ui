@@ -37,6 +37,14 @@
   fill: var(--depth-10);
 }
 
+/* For dark surfaces, in both themes. */
+.onDark .inner {
+  fill: var(--on-dark-10);
+}
+.onDark .outer {
+  fill: var(--on-dark-20);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .inner,
   .outer {

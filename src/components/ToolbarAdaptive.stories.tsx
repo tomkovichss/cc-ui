@@ -32,21 +32,21 @@ function useWorkersControls() {
   return {
     left: (
       <>
-        <Button variant="tertiary" size="sm">
+        <Button variant="tertiary" size="base">
           Oct 1 – Oct 19
         </Button>
-        <Button variant="tertiary" size="sm">
+        <Button variant="tertiary" size="base">
           Metrics Calculation
         </Button>
       </>
     ),
     right: (
       <>
-        <Tabs items={views} value={view} onChange={setView} variant="box" size="sm" />
-        <Button variant="tertiary" size="sm" leadingIcon={<Printer />}>
+        <Tabs items={views} value={view} onChange={setView} variant="box" size="base" />
+        <Button variant="tertiary" size="base" leadingIcon={<Printer />}>
           Print
         </Button>
-        <Button variant="tertiary" size="sm" leadingIcon={<Settings />}>
+        <Button variant="tertiary" size="base" leadingIcon={<Settings />}>
           Settings
         </Button>
       </>
@@ -108,7 +108,7 @@ export const ScrollMorph: Story = {
 export const LeftOnly: Story = {
   render: () => (
     <Page>
-      <ToolbarAdaptive left={<Button variant="tertiary" size="sm">Oct 1 – Oct 19</Button>} />
+      <ToolbarAdaptive left={<Button variant="tertiary" size="base">Oct 1 – Oct 19</Button>} />
       <Filler />
     </Page>
   ),
@@ -119,7 +119,7 @@ export const RightOnly: Story = {
     <Page>
       <ToolbarAdaptive
         right={
-          <Button variant="tertiary" size="sm" leadingIcon={<Settings />}>
+          <Button variant="tertiary" size="base" leadingIcon={<Settings />}>
             Settings
           </Button>
         }
@@ -135,8 +135,8 @@ export const CustomLayout: Story = {
     <Page>
       <ToolbarAdaptive>
         <div style={{ display: 'flex', gap: 8, flex: 1 }}>
-          <Button variant="tertiary" size="sm">Row one</Button>
-          <Button variant="tertiary" size="sm">Row two</Button>
+          <Button variant="tertiary" size="base">Row one</Button>
+          <Button variant="tertiary" size="base">Row two</Button>
         </div>
       </ToolbarAdaptive>
       <Filler />

@@ -300,10 +300,10 @@ export function DateRangePicker({
               </div>
               {/* Phones: bigger full-width buttons stacked, Apply at the bottom, under the thumb. */}
               <div className={styles.footer}>
-                <Button variant="tertiary" size={phone ? 'base' : 'sm'} fullWidth={phone} onClick={() => closePopup(true)}>
+                <Button variant="tertiary" fullWidth={phone} onClick={() => closePopup(true)}>
                   {cancelLabel}
                 </Button>
-                <Button variant="primary" size={phone ? 'base' : 'sm'} fullWidth={phone} disabled={!isComplete(draft)} onClick={apply}>
+                <Button variant="primary" fullWidth={phone} disabled={!isComplete(draft)} onClick={apply}>
                   {applyLabel}
                 </Button>
               </div>

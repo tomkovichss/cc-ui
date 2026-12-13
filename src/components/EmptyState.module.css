@@ -68,6 +68,7 @@
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-tight);
   color: var(--text-primary);
+  letter-spacing: -0.02em;
 }
 
 .text {

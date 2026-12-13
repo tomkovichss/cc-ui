@@ -48,7 +48,7 @@ interface SidebarFooterProps {
   title: ReactNode;
   /** Second row, left: e.g. a `LanguageSwitch`. */
   subtitle?: ReactNode;
-  /** Second row, right, centered on the subtitle: e.g. a menu trigger `Button` with `size="sm"`. */
+  /** Second row, right, centered on the subtitle: e.g. a menu trigger `Button` with `size="base"`. */
   action?: ReactNode;
 }
 

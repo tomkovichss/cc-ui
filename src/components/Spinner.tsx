@@ -1,13 +1,13 @@
 import styles from './Spinner.module.css';
 
-type SpinnerVariant = 'default' | 'subtle';
+type SpinnerVariant = 'default' | 'subtle' | 'onDark';
 
 /**
  * Always centered (vertically and horizontally) in its parent container.
  * The parent must be positioned (`position: relative`, `absolute` or `fixed`) and have a size.
  */
 interface SpinnerProps {
-  /** `default` uses the brand logo blues; `subtle` uses a faint depth tint for busy surfaces. */
+  /** `default` uses the brand logo blues; `subtle` uses a faint depth tint for busy surfaces; `onDark` is translucent white for dark surfaces. */
   variant?: SpinnerVariant;
   /** Width and height in px. */
   size?: number;
