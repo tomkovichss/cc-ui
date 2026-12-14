@@ -43,6 +43,8 @@ interface VideoCardWorker {
   name: string;
   /** Photo URL. Missing or broken -> empty avatar. */
   photo?: string;
+  /** Small grey line under the name, e.g. a role or a shift. */
+  note?: ReactNode;
 }
 
 /**
@@ -273,6 +275,7 @@ function VideoCardRoot({
                   )}
                   <div className={styles.workerText}>
                     <div className={styles.workerName}>{worker.name}</div>
+                    {worker.note != null && <div className={styles.workerNote}>{worker.note}</div>}
                   </div>
                 </div>
               </div>

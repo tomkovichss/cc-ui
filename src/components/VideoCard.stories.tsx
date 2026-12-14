@@ -72,6 +72,10 @@ export const WithoutWorker: Story = {
   args: { ...base, worker: undefined, comment: 'No worker for this category' },
 };
 
+export const WithWorkerNote: Story = {
+  args: { ...base, worker: { ...base.worker, note: 'Night shift · Milker' } },
+};
+
 export const WorkerPhotoFailed: Story = {
   args: { ...base, worker: { name: 'Victor Ruiz Morales', photo: BROKEN } },
 };
