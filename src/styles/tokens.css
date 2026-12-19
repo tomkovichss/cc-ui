@@ -32,8 +32,7 @@
   --press-opacity: 1; /* content (text, icons) dims on press in dark theme */
   --press-content: 60%; /* text and icon strength on pressed buttons */
   --press-neutral: var(--surface-muted);
-  --press-brand: var(--brand-main-15);
-  --press-brand-mid: var(--brand-main-20);
+  --press-brand: var(--brand-main-20);
   --press-brand-strong: var(--brand-main-30);
   --press-danger: rgba(var(--danger-rgb), 0.15);
   --track-bg: var(--depth-5); /* segmented-control track (Tabs box, Toggle, Sidebar switcher) */
@@ -102,6 +101,12 @@
   --shadow-btn-primary-edge-press: inset 0 1px 1px var(--shadow-btn-edge);
   --shadow-btn-primary-shine: inset 0 1px 0 var(--shadow-btn-shine);
   --shadow-btn-primary-shine-press: inset 0 -1px 0 var(--shadow-btn-shine);
+  --shadow-btn-secondary: inset 0 -1px 1px var(--border-input);
+  --shadow-btn-secondary-hover: inset 0 -1px 1px var(--brand-main-30);
+  --shadow-btn-secondary-press: inset 0 1px 1px var(--brand-main-30);
+  --shadow-btn-danger: inset 0 -1px 1px var(--danger-20);
+  --shadow-btn-danger-hover: inset 0 -1px 1px var(--danger-30);
+  --shadow-btn-danger-press: inset 0 1px 1px var(--danger-30);
   --on-dark-ring: rgba(255, 255, 255, 0.15); /* onDark button outline */
   --on-dark-20: rgba(255, 255, 255, 0.2); /* onDark spinner, outer part */
   --on-dark-10: rgba(255, 255, 255, 0.1); /* onDark spinner, inner part */
@@ -162,7 +167,6 @@
   --press-opacity: 0.75;
   --press-neutral: #1e2124;
   --press-brand: #0c1f2a;
-  --press-brand-mid: #091f2b;
   --press-brand-strong: #0a2433;
   --press-danger: #1a1213;
   --track-bg: #0d0f10; /* darker than the page */
@@ -197,6 +201,12 @@
   --overlay: rgba(var(--shadow-rgb), 0.55);
 
   /* redeclared so they resolve with this theme's colours when set below :root */
+  --shadow-btn-secondary: inset 0 -1px 1px var(--border-input);
+  --shadow-btn-secondary-hover: inset 0 -1px 1px var(--brand-main-30);
+  --shadow-btn-secondary-press: inset 0 1px 1px var(--brand-main-30);
   --danger-20: rgba(var(--danger-rgb), 0.2);
   --danger-30: rgba(var(--danger-rgb), 0.3);
+  --shadow-btn-danger: inset 0 -1px 1px var(--danger-20);
+  --shadow-btn-danger-hover: inset 0 -1px 1px var(--danger-30);
+  --shadow-btn-danger-press: inset 0 1px 1px var(--danger-30);
 }

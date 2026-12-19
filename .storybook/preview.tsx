@@ -6,24 +6,10 @@ import '../src/styles/scrollbars.css';
 import '../src/styles/scrollbars';
 
 const preview: Preview = {
-  globalTypes: {
-    theme: {
-      description: 'Color theme',
-      toolbar: {
-        title: 'Theme',
-        icon: 'circlehollow',
-        items: [
-          { value: 'light', title: 'Light', icon: 'sun' },
-          { value: 'dark', title: 'Dark', icon: 'moon' },
-        ],
-        dynamicTitle: true,
-      },
-    },
-  },
-  initialGlobals: { theme: 'light' },
+  // Dark theme is paused: always light. Restore the theme toolbar and decorator from git history to bring it back.
   decorators: [
-    (Story, context) => {
-      document.documentElement.setAttribute('data-theme', context.globals.theme ?? 'light');
+    (Story) => {
+      document.documentElement.setAttribute('data-theme', 'light');
       return Story();
     },
   ],

@@ -9,12 +9,12 @@ interface MenuItemProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'c
   trailing?: ReactNode;
   selected?: boolean;
   destructive?: boolean;
-  /** Match the trigger size: `base` is 36px (44px on phones), `sm` is 28px (36px on phones). */
+  /** Default `base` is 36px (44px on phones); `sm` is 28px (36px on phones). */
   size?: 'sm' | 'base';
   children: ReactNode;
 }
 
-export function MenuItem({ leading, icon, trailing, selected, destructive, size = 'sm', children, ...rest }: MenuItemProps) {
+export function MenuItem({ leading, icon, trailing, selected, destructive, size = 'base', children, ...rest }: MenuItemProps) {
   const classes = [styles.item, size === 'base' && styles.base, selected && styles.selected, destructive && styles.destructive]
     .filter(Boolean)
     .join(' ');

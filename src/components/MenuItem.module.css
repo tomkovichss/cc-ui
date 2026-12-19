@@ -17,14 +17,15 @@
   cursor: pointer;
   transition:
     background 0.15s ease-out,
-    color 0.15s ease-out;
+    color 0.15s ease-out,
+    transform 0.15s ease-out;
 }
 .item.base {
   min-height: var(--control-height-base);
 }
 @media (hover: hover) {
   .item:hover:not(:disabled) {
-    background: var(--brand-bg);
+    background: var(--brand-main-10);
     color: var(--brand-text);
   }
 }
@@ -35,8 +36,9 @@
   }
 }
 .item:active:not(:disabled) {
-  background: var(--press-brand-mid);
+  background: var(--press-brand);
   opacity: var(--press-opacity);
+  transform: scale(0.99);
 }
 .item:focus-visible {
   outline: 0.125rem solid var(--brand-main);
