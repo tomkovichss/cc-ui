@@ -148,6 +148,7 @@
   padding: 0.5rem 0.75rem;
   margin: 0.5rem;
   font-family: inherit;
+  letter-spacing: var(--letter-spacing-base);
   font-size: var(--font-size-lg);
   margin-bottom: 0;
 }

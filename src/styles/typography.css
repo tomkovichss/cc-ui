@@ -10,6 +10,7 @@
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-base);
+  letter-spacing: var(--letter-spacing-base);
 }
 
 .text-medium {
@@ -22,14 +23,17 @@
 
 .text-heading-lg {
   font-size: var(--font-size-heading-lg);
+  letter-spacing: -0.03em;
 }
 
 .text-heading-base {
   font-size: var(--font-size-heading-base);
+  letter-spacing: -0.02em;
 }
 
 .text-heading-sm {
   font-size: var(--font-size-heading-sm);
+  letter-spacing: -0.02em;
 }
 
 .text-lg {

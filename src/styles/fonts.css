@@ -18,6 +18,9 @@
   --font-weight-medium: 550;
   --font-weight-semibold: 650;
 
+  /* Letter spacing */
+  --letter-spacing-base: -0.01em;
+
   /* Line height */
   --line-height-base: 1.5;
   --line-height-tight: 1.25;

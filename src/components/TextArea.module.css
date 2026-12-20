@@ -47,6 +47,7 @@
   border-radius: inherit;
   background: none;
   font-family: inherit;
+  letter-spacing: var(--letter-spacing-base);
   font-size: var(--control-font-size);
   line-height: 1.4;
   color: var(--text-primary);

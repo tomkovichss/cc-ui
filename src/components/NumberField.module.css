@@ -70,6 +70,7 @@
   border: none;
   background: none;
   font-family: inherit;
+  letter-spacing: var(--letter-spacing-base);
   color: var(--text-primary);
   font-weight: var(--font-weight-regular);
   font-variant-numeric: tabular-nums;

@@ -95,6 +95,8 @@ function previewStyle(name: string): React.CSSProperties {
   if (name.startsWith("--font-size")) return { fontSize: `var(${name})` };
   if (name.startsWith("--font-weight"))
     return { fontWeight: `var(${name})` as never };
+  if (name.startsWith("--letter-spacing"))
+    return { letterSpacing: `var(${name})` };
   if (name.startsWith("--line-height")) {
     return { lineHeight: `var(${name})`, maxWidth: 220 };
   }
